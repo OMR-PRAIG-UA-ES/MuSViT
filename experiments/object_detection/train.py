@@ -42,7 +42,11 @@ def _apply_finetuning(model, mode):
 
         cfg = LoraConfig(
             r=8, lora_alpha=16, lora_dropout=0.1, bias="none",
-            target_modules=["query", "key", "value"], use_rslora=True,
+            # Transformers 4 uses query/key/value; newer releases use *_proj.
+            target_modules=[
+                "query", "key", "value", "q_proj", "k_proj", "v_proj",
+            ],
+            use_rslora=True,
         )
         # Wrapping keeps the module path under ``backbone.core.vit`` so the
         # optimizer's backbone param-group still captures the LoRA adapters.
