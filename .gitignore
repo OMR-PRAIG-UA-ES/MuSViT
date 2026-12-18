@@ -235,6 +235,10 @@ Hugg_Weights_foundational/
 embeddings/
 results/
 models/
+# Keep object-detection Python sources; ignore generated artifacts in that folder.
+!experiments/object_detection/models/
+experiments/object_detection/models/*
+!experiments/object_detection/models/*.py
 *.npz
 *.csv
 
